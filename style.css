@@ -1,0 +1,235 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: linear-gradient(
+        135deg,
+        #160b20,
+        #50152f,
+        #a3295d
+    );
+    color: white;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Each Page */
+
+.page {
+    display: none;
+
+    min-height: 100vh;
+
+    width: 100%;
+
+    padding: 30px 20px;
+
+    text-align: center;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    animation: appear 1s ease;
+}
+
+.page.active {
+    display: flex;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Headings */
+
+h1 {
+    font-size: clamp(35px, 8vw, 60px);
+
+    color: #ffb6d2;
+
+    text-shadow: 0 0 20px #ff2978;
+
+    margin: 20px 0;
+}
+
+h2 {
+    color: #ffc2db;
+    margin: 20px;
+}
+
+.small {
+    letter-spacing: 5px;
+    color: #ffbad6;
+    font-size: 12px;
+}
+
+/* Paragraph */
+
+p {
+    max-width: 550px;
+
+    font-size: 18px;
+
+    line-height: 1.9;
+
+    margin: 20px auto;
+}
+
+/* Emoji */
+
+.emoji {
+    font-size: 90px;
+
+    margin: 30px;
+
+    animation: beat 2s infinite;
+}
+
+@keyframes beat {
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+/* Cake */
+
+.cake {
+    font-size: 110px;
+
+    margin: 25px;
+
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* Buttons */
+
+button {
+    background: linear-gradient(
+        135deg,
+        #ff4d91,
+        #ff87b5
+    );
+
+    color: white;
+
+    border: 1px solid #ffc4dc;
+
+    padding: 16px 32px;
+
+    border-radius: 40px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    margin-top: 30px;
+
+    box-shadow: 0 0 20px #ff4d91;
+
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+
+    box-shadow: 0 0 35px #ff4d91;
+}
+
+/* Gallery */
+
+.gallery {
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin: 25px 0;
+}
+
+.gallery img {
+    width: 150px;
+
+    height: 190px;
+
+    object-fit: cover;
+
+    border-radius: 15px;
+
+    border: 3px solid #ffbad6;
+
+    box-shadow: 0 0 15px #ff4d91;
+
+    transition: 0.4s;
+}
+
+.gallery img:hover {
+    transform: rotate(-5deg) scale(1.08);
+}
+
+/* Floating Hearts */
+
+.floating {
+    position: fixed;
+
+    bottom: -30px;
+
+    font-size: 25px;
+
+    pointer-events: none;
+
+    animation: floatUp 5s linear forwards;
+
+    z-index: 10;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+
+        opacity: 0;
+    }
+}
+
+/* Mobile */
+
+@media(max-width: 600px) {
+
+    p {
+        font-size: 16px;
+    }
+
+    .gallery img {
+        width: 115px;
+        height: 155px;
+    }
+
+    button {
+        font-size: 14px;
+    }
+
+}

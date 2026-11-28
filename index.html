@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Only For You ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Background Hearts -->
+    <div class="hearts" id="hearts"></div>
+
+
+    <!-- PAGE 1 -->
+    <section class="page active" id="page1">
+
+        <div class="glass-card">
+
+            <div class="badge">
+                ✨ A SPECIAL SURPRISE ✨
+            </div>
+
+            <div class="heart-icon">💗</div>
+
+            <h1>Hey Cuite</h1>
+
+            <h2>My Princess ❤️</h2>
+
+            <p>
+                I have created something special
+                just for you.
+                <br><br>
+                A little surprise filled with love,
+                memories and happiness.
+            </p>
+
+            <button onclick="nextPage(2)">
+                Open My Heart
+                <span>💌</span>
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- PAGE 2 -->
+    <section class="page" id="page2">
+
+        <div class="glass-card">
+
+            <div class="badge">
+                💌 A SECRET MESSAGE 💌
+            </div>
+
+            <h1>Dear My Bestfriend❤️</h1>
+
+            <div class="heart-icon">💕</div>
+
+            <p>
+                In a world full of millions of people,
+                somehow my heart found you.
+                <br><br>
+
+                You are the reason behind my smile,
+                the peace in my chaos,
+                and the most beautiful part of my life.
+                <br><br>
+
+                Every moment with you feels like magic.
+                <br><br>
+
+                <span class="highlight">
+                    You are truly special to me. ❤️
+                </span>
+            </p>
+
+            <button onclick="nextPage(3)">
+                Our Memories 📸
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- PAGE 3 -->
+    <section class="page" id="page3">
+
+        <div class="gallery-container">
+
+            <div class="badge">
+                📸 OUR LITTLE WORLD 📸
+            </div>
+
+            <h1>Beautiful Memories</h1>
+
+            <p>
+                Every picture holds a memory,
+                and every memory holds a piece of my heart.
+            </p>
+
+            <div class="gallery">
+
+                <div class="photo-card">
+                    <img src="photo1.jpeg" alt="Our Memory 1">
+                    <div class="photo-caption">My Favourite ❤️</div>
+                </div>
+
+                <div class="photo-card">
+                    <img src="photo2.jpeg" alt="Our Memory 2">
+                    <div class="photo-caption">My Happiness 💗</div>
+                </div>
+
+                <div class="photo-card">
+                    <img src="photo3.jpeg" alt="Our Memory 3">
+                    <div class="photo-caption">My Beautiful World 🌸</div>
+                </div>
+
+                <div class="photo-card">
+                    <img src="photo4.jpeg" alt="Our Memory 4">
+                    <div class="photo-caption">Forever Us 💕</div>
+                </div>
+
+            </div>
+
+            <button onclick="nextPage(4)">
+                It's Your Special Day 🎂
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- PAGE 4 -->
+    <section class="page" id="page4">
+
+        <div class="glass-card">
+
+            <div class="badge">
+                🎉 TODAY IS YOUR DAY 🎉
+            </div>
+
+            <h1>Happy Birthday</h1>
+
+            <h2 class="princess">My Princess 👑</h2>
+
+            <div class="cake">🎂</div>
+
+            <p>
+                May your smile shine brighter than the stars,
+                and may your heart always be filled with love.
+                <br><br>
+
+                May every dream of yours come true.
+                <br><br>
+
+                You deserve all the happiness
+                this universe can offer.
+                <br><br>
+
+                <span class="highlight">
+                    Happy Birthday, My bestie! ❤️
+                </span>
+            </p>
+
+            <button onclick="celebrate()">
+                One Last Surprise 🎁
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- PAGE 5 -->
+    <section class="page" id="page5">
+
+        <div class="glass-card final-card">
+
+            <div class="badge">
+                ❤️ FOREVER AND ALWAYS ❤️
+            </div>
+
+            <h1>I Love You as a friend</h1>
+
+            <div class="heart-icon big-heart">❤️</div>
+
+            <p>
+                You are my favourite chapter,
+                my sweetest dream,
+                and my forever person.
+                <br><br>
+
+                I don't need a perfect world,
+                because having you makes
+                my world perfect.
+                <br><br>
+
+                No matter how many birthdays come and go,
+                I will always wish to see you smiling.
+                <br><br>
+
+                <span class="highlight">
+                    Happy Birthday, My  bestie! 💋
+                </span>
+            </p>
+
+            <h2 class="signature">
+                Forever Yours ❤️
+            </h2>
+
+            <button onclick="restart()">
+                Watch Again 🔁
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // Change Pages
+
+        function nextPage(pageNumber) {
+
+            document.querySelectorAll(".page").forEach(page => {
+                page.classList.remove("active");
+            });
+
+            document.getElementById("page" + pageNumber)
+                .classList.add("active");
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+            createHearts();
+
+        }
+
+
+        // Birthday Celebration
+
+        function celebrate() {
+
+            nextPage(5);
+
+            createHearts();
+
+            createHearts();
+
+            createHearts();
+
+        }
+
+
+        // Restart Website
+
+        function restart() {
+
+            nextPage(1);
+
+        }
+
+
+        // Floating Hearts
+
+        function createHearts() {
+
+            const heartEmojis = ["❤️", "💕", "💗", "💖", "💘"];
+
+            for (let i = 0; i < 20; i++) {
+
+                let heart = document.createElement("div");
+
+                heart.className = "floating";
+
+                heart.innerHTML = heartEmojis[
+                    Math.floor(Math.random() * heartEmojis.length)
+                ];
+
+                heart.style.left = Math.random() * 100 + "vw";
+
+                heart.style.fontSize =
+                    (15 + Math.random() * 25) + "px";
+
+                heart.style.animationDuration =
+                    (3 + Math.random() * 4) + "s";
+
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 7000);
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
